@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SESA WRAPPED</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <!-- Animate.css -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- html2canvas para exportar secciones -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <!-- SPLASH -->
+    <div
+      id="splash"
+      class="d-flex justify-content-center align-items-center vh-100"
+    >
+<img src="/img/logo.png" alt="SESA logo" />
+    </div>
+
+    <!-- APP -->
+    <div id="main-content" class="container d-none text-white">
+
+      <!-- Modal / pantalla de selección de usuario (full screen) -->
+<div id="wrappedPrompt" class="wrapped-prompt d-none">
+  <div class="wrapped-prompt-inner animate__animated animate__fadeIn">
+    <h1 class="wrapped-title">¿Qué miembro de la Sesa eres?</h1>
+    <p class="wrapped-sub">Selecciona tu nombre para ver tu Resumen del año personalizado.</p>
+
+    <div id="wrapped-select-container" class="wrapped-select-container">
+      <!-- Aquí JS insertará una lista de botones con los nombres -->
+    </div>
+
+    <div class="wrapped-actions">
+      <button id="wrapped-skip" class="btn btn-light">Saltar y ver la app</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECUENCIA TIPO WRAPPED: pantallas grandes -->
+<div id="wrappedSequence" class="wrapped-sequence d-none">
+  <div class="wrapped-sequence-inner">
+    <div id="wrappedSlide" class="wrapped-slide">
+      <!-- Aquí JS inyectará cada "slide" -->
+    </div>
+  </div>
+</div>
+
+
+<!-- Sección Resumen del año (Wrapped) -->
+<div id="wrappedSummary" class="seccion d-none">
+  <h2 class="section-title animate__animated animate__fadeInDown">Tu SESA Wrapped</h2>
+
+  <p class="section-desc animate__animated animate__fadeInUp">
+    Un resumen personal con tus estadísticas más destacadas del año.
+  </p>
+
+  <div id="wrappedCard" class="wrapped-card animate__animated animate__zoomIn">
+    <!-- Contenido generado por JS:
+         - Nombre
+         - Estadísticas (mensajes, emojis favoritos, multimedia, sesas, horas, día top)
+         - Gráfico pequeño o iconos
+    -->
+  </div>
+
+  <div class="wrapped-buttons">
+  </div>
+</div>
+
+
+     <!-- NUEVA PANTALLA PRINCIPAL SIN SIDEBAR -->
+<div id="homeGrid" class="home-grid d-none">
+  <h2 class="section-title">Explora tus estadísticas</h2>
+<div class="d-flex justify-content-center mt-3">
+  <button class="btn intro-next-btn" onclick="cambiarUsuario()">
+    Cambiar usuario
+  </button>
+</div>
+
+  <div id="homeGridPages" class="home-grid-pages">
+    <!-- JS insertará las páginas aquí -->
+  </div>
+
+  <div id="homeGridDots" class="home-grid-dots">
+    <!-- JS insertará los puntos aquí -->
+  </div>
+</div>
+
+
+      <!-- ===================== -->
+      <!-- HABLADORES -->
+      <!-- ===================== -->
+   <div id="topHabladores" class="seccion d-none">
+  <h2 class="section-title animate__animated animate__fadeInDown">Top habladores</h2>
+
+  <p class="section-desc animate__animated animate__fadeInUp">
+    Las personas que más mensajes han enviado durante todo el año.
+  </p>
+
+  <div class="top3-container" data-target="chartHabladores"></div>
+
+  <div class="chart-scroll">
+    <canvas id="chartHabladores"></canvas>
+  </div>
+
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">← Volver</button>
+  </div>
+</div> <!-- ← ESTE CIERRE ES CRÍTICO -->
+
+      <!-- ===================== -->
+      <!-- EMOJIS -->
+      <!-- ===================== -->
+     <div id="topEmojis" class="seccion d-none">
+  <h2 class="section-title animate__animated animate__fadeInDown">Top emojis</h2>
+
+  <p class="section-desc animate__animated animate__fadeInUp">
+    Los emojis más usados por el grupo. Aquí puedes ver qué emociones, bromas o vibes han dominado vuestras conversaciones.
+  </p>
+
+  <div class="top3-container" data-target="chartEmojis"></div>
+
+  <div class="chart-scroll">
+    <canvas id="chartEmojis"></canvas>
+  </div>
+
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">← Volver</button>
+  </div>
+</div>
+
+      <!-- ===================== -->
+      <!-- SESEROS -->
+      <!-- ===================== -->
+      <div id="topSeseros" class="seccion d-none">
+        <h2 class="section-title animate__animated animate__fadeInDown">
+          Los más seseros
+        </h2>
+        <div class="top3-container" data-target="chartSeseros"></div>
+        <div class="chart-scroll"><canvas id="chartSeseros"></canvas></div>
+       <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">← Volver</button>
+  </div>
+</div>
+      <!-- ===================== -->
+      <!-- LUGARES -->
+      <!-- ===================== -->
+      <div id="rankingLugares" class="seccion d-none">
+  <h2 class="section-title animate__animated animate__fadeInDown">Lugares de quedada</h2>
+
+  <p class="section-desc animate__animated animate__fadeInUp">
+    Los sitios donde más habéis quedado este año. Desde casas hasta puntos míticos del pueblo.
+  </p>
+
+  <div class="top3-container" data-target="chartLugares"></div>
+
+  <div class="chart-scroll">
+    <canvas id="chartLugares"></canvas>
+  </div>
+
+   <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">← Volver</button>
+  </div>
+</div>
+
+      <!-- ===================== -->
+      <!-- MULTIMEDIA -->
+      <!-- ===================== -->
+     <div id="topMultimedia" class="seccion d-none">
+  <h2 class="section-title animate__animated animate__fadeInDown">Los más multimedia</h2>
+
+  <p class="section-desc animate__animated animate__fadeInUp">
+    Usuarios que han enviado más fotos, vídeos, audios, stickers y GIFs. Los que mantienen vivo el contenido visual del grupo.
+  </p>
+
+  <div class="top3-container" data-target="chartMultimedia"></div>
+
+  <div class="chart-scroll">
+    <canvas id="chartMultimedia"></canvas>
+  </div>
+
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">← Volver</button>
+  </div>
+</div>
+
+      <!-- ===================== -->
+      <!-- MENSAJES POR MES -->
+      <!-- ===================== -->
+      <div id="mensajesMes" class="seccion d-none">
+  <h2 class="section-title animate__animated animate__fadeInDown">Actividad por mes</h2>
+
+  <p class="section-desc animate__animated animate__fadeInUp">
+    Actividad total del grupo mes a mes. Perfecto para ver cuándo el chat estuvo más encendido.
+  </p>
+
+  <div class="top3-container" data-target="chartMensajesMes"></div>
+
+  <div class="chart-scroll">
+    <canvas id="chartMensajesMes"></canvas>
+  </div>
+
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">← Volver</button>
+  </div>
+</div>
+
+      <!-- ===================== -->
+      <!-- MENSAJES POR DÍA SEMANA -->
+      <!-- ===================== -->
+    <div id="mensajesSemana" class="seccion d-none">
+  <h2 class="section-title animate__animated animate__fadeInDown">Días más activos</h2>
+
+  <p class="section-desc animate__animated animate__fadeInUp">
+    Qué días de la semana habláis más. ¿Sois más de viernes intensos o domingos tranquilos?
+  </p>
+
+  <div class="top3-container" data-target="chartMensajesSemana"></div>
+
+  <div class="chart-scroll">
+    <canvas id="chartMensajesSemana"></canvas>
+  </div>
+
+   <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">← Volver</button>
+  </div>
+</div>
+
+      <!-- ===================== -->
+      <!-- MENSAJES POR HORA -->
+      <!-- ===================== -->
+    <div id="mensajesHora" class="seccion d-none">
+  <h2 class="section-title animate__animated animate__fadeInDown">Horas más activas</h2>
+
+  <p class="section-desc animate__animated animate__fadeInUp">
+    Las horas del día en las que más mensajes se envían. El ritmo real del grupo a lo largo del día.
+  </p>
+
+  <div class="top3-container" data-target="chartMensajesHora"></div>
+
+  <div class="chart-scroll">
+    <canvas id="chartMensajesHora"></canvas>
+  </div>
+
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">← Volver</button>
+  </div>
+</div>
+
+      <!-- ===================== -->
+      <!-- USUARIOS MADRUGADA -->
+      <!-- ===================== -->
+     <div id="usuariosMadrugada" class="seccion d-none">
+  <h2 class="section-title animate__animated animate__fadeInDown">Los nocturnos</h2>
+
+  <p class="section-desc animate__animated animate__fadeInUp">
+    Usuarios que más mensajes envían entre las 00:00 y las 06:00. Los verdaderos búhos del grupo.
+  </p>
+
+  <div class="top3-container" data-target="chartMadrugada"></div>
+
+  <div class="chart-scroll">
+    <canvas id="chartMadrugada"></canvas>
+  </div>
+
+   <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">← Volver</button>
+  </div>
+</div>
+
+<!-- ===================== -->
+<!-- POLLO / KFC -->
+<!-- ===================== -->
+<div id="topPolloKfc" class="seccion d-none">
+  <h2 class="section-title animate__animated animate__fadeInDown">Pollo y KFC</h2>
+
+  <p class="section-desc animate__animated animate__fadeInUp">
+    Usuarios que más han mencionado “pollo” o “KFC” en el grupo. ¿Quién tiene hambre?
+  </p>
+
+  <div class="top3-container" data-target="chartPolloKfc"></div>
+
+  <div class="chart-scroll">
+    <canvas id="chartPolloKfc"></canvas>
+  </div>
+
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">← Volver</button>
+  </div>
+</div>
+
+
+<!-- ===================== -->
+<!-- MÁS AGRADECIDOS -->
+<!-- ===================== -->
+<div id="topAgradecidos" class="seccion d-none">
+  <h2 class="section-title">Más agradecidos</h2>
+  <p class="section-desc">Usuarios que más veces han dado las “gracias”.</p>
+
+  <div class="top3-container" data-target="chartAgradecidos"></div>
+
+  <div class="chart-scroll">
+    <canvas id="chartAgradecidos"></canvas>
+  </div>
+
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">Volver</button>
+  </div>
+</div>
+
+<!-- ===================== -->
+<!-- EL MÁS POLEADOR -->
+<!-- ===================== -->
+<div id="topPoleadores" class="seccion d-none">
+  <h2 class="section-title">El más poleador</h2>
+  <p class="section-desc">Usuarios que más veces han enviado el primer mensaje del día.</p>
+
+  <div class="top3-container" data-target="chartPoleadores"></div>
+
+  <div class="chart-scroll">
+    <canvas id="chartPoleadores"></canvas>
+  </div>
+
+  <div class="d-flex justify-content-center gap-2 mt-3">
+    <button class="btn btn-gradient-purple" onclick="volverMenu()">Volver</button>
+  </div>
+</div>
+
+
+    <script src="app.js"></script>
+  </body>
+</html>

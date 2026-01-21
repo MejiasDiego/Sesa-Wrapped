@@ -1,0 +1,18 @@
+# --- Datos sensibles ---
+chat.txt
+data/data.json
+
+# --- Python ---
+venv/
+__pycache__/
+*.pyc
+
+# --- Node ---
+node_modules/
+
+# --- Builds / output ---
+output/
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db

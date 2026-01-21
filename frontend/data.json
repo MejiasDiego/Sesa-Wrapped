@@ -1,0 +1,461 @@
+{
+  "mensajes_totales": 64,
+  "top_habladores": [
+    {
+      "usuario": "Alex",
+      "count": 7
+    },
+    {
+      "usuario": "Bruno",
+      "count": 10
+    },
+    {
+      "usuario": "Carla",
+      "count": 7
+    },
+    {
+      "usuario": "Dani",
+      "count": 9
+    },
+    {
+      "usuario": "Eva",
+      "count": 8
+    },
+    {
+      "usuario": "Hugo",
+      "count": 7
+    },
+    {
+      "usuario": "Irene",
+      "count": 7
+    },
+    {
+      "usuario": "Leo",
+      "count": 9
+    }
+  ],
+  "emojis_totales": [
+    {
+      "emoji": "😂",
+      "count": 7
+    },
+    {
+      "emoji": "🍗",
+      "count": 3
+    },
+    {
+      "emoji": "💖",
+      "count": 2
+    },
+    {
+      "emoji": "☀",
+      "count": 2
+    },
+    {
+      "emoji": "😎",
+      "count": 2
+    },
+    {
+      "emoji": "❤",
+      "count": 2
+    },
+    {
+      "emoji": "🥳",
+      "count": 2
+    },
+    {
+      "emoji": "👀",
+      "count": 1
+    },
+    {
+      "emoji": "👍",
+      "count": 1
+    },
+    {
+      "emoji": "🐔",
+      "count": 1
+    }
+  ],
+  "emoji_favorito": [
+    {
+      "usuario": "Alex",
+      "emoji": "😂",
+      "count": 3
+    },
+    {
+      "usuario": "Bruno",
+      "emoji": "🍗",
+      "count": 3
+    },
+    {
+      "usuario": "Carla",
+      "emoji": "🐔",
+      "count": 1
+    },
+    {
+      "usuario": "Dani",
+      "emoji": "😎",
+      "count": 1
+    },
+    {
+      "usuario": "Eva",
+      "emoji": "☀",
+      "count": 2
+    },
+    {
+      "usuario": "Hugo",
+      "emoji": "😂",
+      "count": 2
+    },
+    {
+      "usuario": "Irene",
+      "emoji": "💖",
+      "count": 1
+    },
+    {
+      "usuario": "Leo",
+      "emoji": "😂",
+      "count": 1
+    }
+  ],
+  "top_seseros": [
+    {
+      "usuario": "Irene",
+      "count": 2
+    },
+    {
+      "usuario": "Dani",
+      "count": 2
+    },
+    {
+      "usuario": "Leo",
+      "count": 2
+    },
+    {
+      "usuario": "Bruno",
+      "count": 1
+    },
+    {
+      "usuario": "Carla",
+      "count": 1
+    },
+    {
+      "usuario": "Eva",
+      "count": 1
+    },
+    {
+      "usuario": "Hugo",
+      "count": 1
+    },
+    {
+      "usuario": "Alex",
+      "count": 1
+    }
+  ],
+  "top_multimedia": [
+    {
+      "usuario": "Leo",
+      "count": 3
+    },
+    {
+      "usuario": "Dani",
+      "count": 2
+    },
+    {
+      "usuario": "Bruno",
+      "count": 1
+    },
+    {
+      "usuario": "Hugo",
+      "count": 1
+    },
+    {
+      "usuario": "Irene",
+      "count": 1
+    }
+  ],
+  "ranking_lugares": [
+    {
+      "lugar": "Pueblo",
+      "count": 5
+    },
+    {
+      "lugar": "Casa Ariel",
+      "count": 2
+    },
+    {
+      "lugar": "Casa Helena",
+      "count": 1
+    }
+  ],
+  "top_pollo_kfc": [
+    {
+      "usuario": "Bruno",
+      "count": 5
+    },
+    {
+      "usuario": "Carla",
+      "count": 2
+    },
+    {
+      "usuario": "Hugo",
+      "count": 1
+    },
+    {
+      "usuario": "Alex",
+      "count": 1
+    }
+  ],
+  "mensajes_por_mes": [
+    {
+      "mes": "Enero",
+      "count": 15
+    },
+    {
+      "mes": "Febrero",
+      "count": 11
+    },
+    {
+      "mes": "Marzo",
+      "count": 0
+    },
+    {
+      "mes": "Abril",
+      "count": 0
+    },
+    {
+      "mes": "Mayo",
+      "count": 0
+    },
+    {
+      "mes": "Junio",
+      "count": 0
+    },
+    {
+      "mes": "Julio",
+      "count": 0
+    },
+    {
+      "mes": "Agosto",
+      "count": 0
+    },
+    {
+      "mes": "Septiembre",
+      "count": 0
+    },
+    {
+      "mes": "Octubre",
+      "count": 0
+    },
+    {
+      "mes": "Noviembre",
+      "count": 23
+    },
+    {
+      "mes": "Diciembre",
+      "count": 15
+    }
+  ],
+  "mensajes_por_dia_semana": [
+    {
+      "dia_semana": "Lunes",
+      "count": 11
+    },
+    {
+      "dia_semana": "Martes",
+      "count": 0
+    },
+    {
+      "dia_semana": "Miércoles",
+      "count": 15
+    },
+    {
+      "dia_semana": "Jueves",
+      "count": 2
+    },
+    {
+      "dia_semana": "Viernes",
+      "count": 21
+    },
+    {
+      "dia_semana": "Sábado",
+      "count": 0
+    },
+    {
+      "dia_semana": "Domingo",
+      "count": 15
+    }
+  ],
+  "mensajes_por_hora": [
+    {
+      "hora": 0,
+      "count": 21
+    },
+    {
+      "hora": 1,
+      "count": 7
+    },
+    {
+      "hora": 2,
+      "count": 0
+    },
+    {
+      "hora": 3,
+      "count": 0
+    },
+    {
+      "hora": 4,
+      "count": 0
+    },
+    {
+      "hora": 5,
+      "count": 0
+    },
+    {
+      "hora": 6,
+      "count": 1
+    },
+    {
+      "hora": 7,
+      "count": 1
+    },
+    {
+      "hora": 8,
+      "count": 7
+    },
+    {
+      "hora": 9,
+      "count": 0
+    },
+    {
+      "hora": 10,
+      "count": 0
+    },
+    {
+      "hora": 11,
+      "count": 0
+    },
+    {
+      "hora": 12,
+      "count": 4
+    },
+    {
+      "hora": 13,
+      "count": 2
+    },
+    {
+      "hora": 14,
+      "count": 2
+    },
+    {
+      "hora": 15,
+      "count": 0
+    },
+    {
+      "hora": 16,
+      "count": 0
+    },
+    {
+      "hora": 17,
+      "count": 2
+    },
+    {
+      "hora": 18,
+      "count": 6
+    },
+    {
+      "hora": 19,
+      "count": 2
+    },
+    {
+      "hora": 20,
+      "count": 0
+    },
+    {
+      "hora": 21,
+      "count": 2
+    },
+    {
+      "hora": 22,
+      "count": 2
+    },
+    {
+      "hora": 23,
+      "count": 5
+    }
+  ],
+  "usuarios_madrugada": [
+    {
+      "usuario": "Hugo",
+      "count": 5
+    },
+    {
+      "usuario": "Dani",
+      "count": 4
+    },
+    {
+      "usuario": "Irene",
+      "count": 4
+    },
+    {
+      "usuario": "Leo",
+      "count": 4
+    },
+    {
+      "usuario": "Bruno",
+      "count": 4
+    },
+    {
+      "usuario": "Carla",
+      "count": 3
+    },
+    {
+      "usuario": "Eva",
+      "count": 2
+    },
+    {
+      "usuario": "Alex",
+      "count": 2
+    }
+  ],
+  "top_agradecidos": [
+    {
+      "usuario": "Eva",
+      "count": 3
+    },
+    {
+      "usuario": "Irene",
+      "count": 2
+    },
+    {
+      "usuario": "Bruno",
+      "count": 2
+    },
+    {
+      "usuario": "Dani",
+      "count": 1
+    },
+    {
+      "usuario": "Hugo",
+      "count": 1
+    }
+  ],
+  "top_poleadores": [
+    {
+      "usuario": "Alex",
+      "count": 2
+    },
+    {
+      "usuario": "Carla",
+      "count": 1
+    },
+    {
+      "usuario": "Dani",
+      "count": 1
+    },
+    {
+      "usuario": "Leo",
+      "count": 1
+    }
+  ]
+}

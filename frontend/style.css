@@ -1,0 +1,1054 @@
+/* =========================
+   FUENTES GOTHAM
+========================= */
+@font-face {
+  font-family: "Gotham";
+  src: url("./fonts/GothamThin.ttf");
+  font-weight: 100;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("./fonts/GothamLight.ttf");
+  font-weight: 300;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("./fonts/GothamMedium.ttf");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("./fonts/GothamBold.ttf");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Gotham";
+  src: url("./fonts/GothamBlack.ttf");
+  font-weight: 900;
+}
+
+/* Wrapped prompt (pantalla inicial de selección) */
+.wrapped-prompt {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 18, 18, 1),
+    rgba(18, 18, 18, 1)
+  );
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.wrapped-prompt-inner {
+  width: 100%;
+  max-width: 520px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.02)
+  );
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+.wrapped-title {
+  font-family: "Gotham", sans-serif;
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.wrapped-sub {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  margin-bottom: 18px;
+}
+
+/* Lista de nombres */
+.wrapped-select-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+  max-height: 40vh;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.wrapped-select-container button {
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.15s ease, filter 0.15s;
+}
+
+.wrapped-select-container button:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.08);
+}
+
+/* Wrapped card */
+.wrapped-card {
+  width: 100%;
+  max-width: 720px;
+  background: linear-gradient(
+    135deg,
+    rgba(105, 0, 186, 0.12),
+    rgba(250, 137, 199, 0.06)
+  );
+  border-radius: 16px;
+  padding: 20px;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Card inner layout */
+.wrapped-card .name {
+  font-size: 1.6rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.wrapped-card .subtitle {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-bottom: 14px;
+}
+
+.wrapped-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.wrapped-stat {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 12px;
+  border-radius: 12px;
+  min-width: 140px;
+  text-align: center;
+}
+
+.wrapped-stat .value {
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.wrapped-stat .label {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* Botón grande compartir */
+.btn-gradient-purple.btn-lg {
+  padding: 12px 22px;
+  font-size: 1.05rem;
+  border-radius: 12px;
+}
+
+/* Ajustes móviles: más padding lateral para textos */
+@media (max-width: 480px) {
+  .wrapped-prompt-inner {
+    padding: 18px;
+  }
+  .wrapped-card {
+    padding: 16px;
+  }
+  .wrapped-select-container {
+    gap: 8px;
+  }
+}
+
+body {
+  background-color: #121212;
+  color: white;
+  font-family: "Gotham", sans-serif;
+}
+
+.section-desc {
+  font-family: "Gotham", sans-serif; /* fuerza Gotham */
+  text-align: center;
+  font-size: 1rem;
+  opacity: 0.85;
+  margin: 0 auto 28px auto; /* centrado + margen inferior */
+  padding: 0 22px; /* margen lateral más cómodo en móvil */
+  max-width: 420px; /* evita líneas demasiado largas */
+  line-height: 1.45;
+}
+
+.section-desc.animate__animated {
+  animation-duration: 0.7s;
+  animation-delay: 0.15s;
+}
+
+/* =========================
+   SPLASH
+========================= */
+#splash {
+  background: radial-gradient(circle at top, #6900ba, #121212);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#splash.fade-out {
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+#splash img {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  animation: popIn 1s ease forwards;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   MENÚ
+========================= */
+.menu-principal button {
+  width: 140px;
+  height: 100px;
+  font-weight: 700;
+}
+
+/* =========================
+   BOTONES
+========================= */
+.btn-gradient-yellow {
+  background: linear-gradient(135deg, #f5f44c, #fa89c7);
+  color: #000;
+}
+.btn-gradient-green {
+  background: linear-gradient(135deg, #4fda68, #7cff9d);
+  color: #000;
+}
+.btn-gradient-purple {
+  background: linear-gradient(135deg, #6900ba, #fa89c7);
+  color: #fff;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  transition: 0.3s;
+}
+
+/* =========================
+   SECCIONES
+========================= */
+/* Contenedor de sección centrado */
+.seccion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centra verticalmente el conjunto */
+  align-items: center; /* centra horizontalmente */
+  min-height: 100vh; /* ocupa toda la altura de la pantalla */
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.seccion.active {
+  opacity: 1;
+}
+
+.seccion canvas {
+  margin-top: 20px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+}
+
+/* =========================
+   PODIO TOP 3
+========================= */
+
+.section-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 30px; /* aquí aumentas el margen inferior */
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.top3-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.podium-card {
+  width: 110px;
+  padding: 14px;
+  border-radius: 12px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  animation-duration: 0.7s;
+}
+
+/* Alturas tipo podio */
+.podium-first {
+  height: 180px;
+  background: linear-gradient(135deg, #ffd700, #aa7c0f); /* oro */
+}
+
+.podium-second {
+  height: 150px;
+  background: linear-gradient(135deg, #c0c0c0, #a8a8a8); /* plata */
+}
+
+.podium-third {
+  height: 130px;
+  background: linear-gradient(135deg, #cd7f32, #b86b2e); /* bronce */
+}
+
+.podium-card .pos {
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.podium-card .value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.podium-card .unit {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* =========================
+   GRÁFICOS SCROLL
+========================= */
+
+.chart-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-top: 30px;
+  padding-bottom: 20px;
+}
+
+.chart-scroll canvas {
+  width: 100% !important; /* adaptable al contenedor */
+  height: 300px !important; /* altura fija para móviles */
+}
+
+.top-card {
+  width: 110px;
+  padding: 12px;
+  text-align: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #6900ba, #fa89c7);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.top-card:hover {
+  transform: translateY(-6px) scale(1.05);
+}
+
+.top-card.first {
+  height: 170px;
+  background: linear-gradient(135deg, #f5f44c, #4fda68);
+  color: #000;
+}
+
+.top-card.second {
+  height: 140px;
+}
+
+.top-card .pos {
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+/* =========================
+   NUEVA PANTALLA PRINCIPAL
+========================= */
+
+/* Evitar scroll vertical en el menú */
+#homeGrid {
+  height: 100vh;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.home-grid {
+  text-align: center;
+  padding: 20px 10px;
+  color: #fff;
+  position: relative;
+  padding-bottom: 60px;
+}
+
+/* Contenedor de páginas: no flex, solo posicionamiento relativo */
+.home-grid-pages {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Cada página = 100% de ancho, posicionada absoluta y deslizada con transform */
+.home-grid-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+  padding: 20px 10px;
+
+  align-content: start;   /* los iconos se agrupan arriba */
+  justify-items: center;  /* centrados en cada columna */
+
+  transition: transform 0.35s ease;
+}
+
+
+.home-grid-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  position: fixed;
+  bottom: 20px; /* distancia desde el borde inferior */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 6px 12px;
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+}
+
+.home-grid-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #666;
+  transition: 0.2s;
+}
+
+.home-grid-dots .dot.active {
+  background: #fff;
+  transform: scale(1.3);
+}
+
+/* BOTONES CIRCULARES */
+.home-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #fff;
+  font-family: "Gotham", sans-serif;
+}
+
+.home-btn-circle {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 34px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.home-btn-circle:hover {
+  transform: scale(1.07);
+}
+
+.home-btn-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 420px) {
+  .home-grid-page {
+    gap: 20px;
+  }
+
+  .home-btn-circle {
+    width: 85px;
+    height: 85px;
+    font-size: 28px;
+  }
+
+  .home-btn-label {
+    font-size: 0.85rem;
+  }
+}
+
+/* Gradientes por sección */
+.grad-habladores {
+  background: linear-gradient(135deg, #f5f44c, #fa89c7);
+}
+.grad-emojis {
+  background: linear-gradient(135deg, #4fda68, #7cff9d);
+}
+.grad-seseros {
+  background: linear-gradient(135deg, #6900ba, #fa89c7);
+}
+.grad-lugares {
+  background: linear-gradient(135deg, #ede736, #7cff9d);
+}
+
+.grad-multimedia {
+  background: linear-gradient(135deg, #ff7eb3, #ff758c);
+}
+
+.grad-mes {
+  background: linear-gradient(135deg, #4fda68, #7cff9d);
+}
+
+.grad-semana {
+  background: linear-gradient(135deg, #f5f44c, #fa89c7);
+}
+
+.grad-hora {
+  background: linear-gradient(135deg, #6900ba, #fa89c7);
+}
+
+.grad-noche {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+/* Hover efecto */
+.sidebar li:hover {
+  filter: brightness(1.1);
+}
+.open-sidebar {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 1100;
+  background: #4fda68;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 16px;
+}
+.close-btn {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Wrapped sequence: fondo a pantalla completa usando tus gradientes */
+.wrapped-sequence {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  /* background se aplicará mediante la clase de gradiente que añadimos desde JS */
+  animation: bgFade 0.8s ease forwards;
+}
+@keyframes bgFade {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* Hacemos transparente el inner para que el gradiente del contenedor ocupe toda la pantalla */
+.wrapped-sequence-inner {
+  width: 100%;
+  max-width: 920px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+  background: transparent; /* importante */
+}
+
+/* Slide ocupa todo el inner pero con fondo transparente para dejar ver el gradiente del contenedor */
+.wrapped-slide {
+  min-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: inherit; /* heredará color según gradiente */
+  text-align: center;
+  background: transparent;
+}
+
+/* Ajustes de texto grandes */
+.wrapped-slide .slide-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.wrapped-slide .slide-sub {
+  font-size: 1rem;
+  opacity: 0.95;
+  margin-bottom: 18px;
+}
+.wrapped-slide .slide-value {
+  font-size: 3.6rem;
+  font-weight: 900;
+  margin: 8px 0 18px;
+}
+
+.slide-value {
+  animation: popValue 1.3s ease forwards;
+}
+
+@keyframes popValue {
+  0% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.75);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Botones dentro del slide (prev / next / share) */
+.slide-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  justify-content: center;
+  animation: btnPop 0.8s ease forwards;
+  animation-delay: 0.9s;
+  opacity: 0;
+}
+@keyframes btnPop {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Ajustes móviles */
+@media (max-width: 640px) {
+  .wrapped-slide .slide-value {
+    font-size: 2.6rem;
+  }
+  .wrapped-slide {
+    padding: 15px;
+    min-height: 60vh;
+  }
+}
+
+/* Asegura contraste de texto según gradiente (puedes ajustar si algún gradiente necesita texto oscuro) */
+.wrapped-sequence.grad-habladores {
+  color: #000;
+}
+.wrapped-sequence:not(.grad-habladores) {
+  color: #fff;
+}
+
+/* =========================
+   FINAL SUMMARY
+========================= */
+
+#finalSummaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  padding: 0 18px 30px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.final-card {
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  font-family: "Gotham", sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #4d0d8e, #fa89c7);
+  opacity: 1;
+  animation-duration: 0.7s;
+}
+
+.final-card .label {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+
+.final-card .value {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+/* Ajustes móviles */
+@media (max-width: 480px) {
+  #finalSummaryGrid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px;
+  }
+
+  .final-card {
+    padding: 12px;
+  }
+
+  .final-card .value {
+    font-size: 1.2rem;
+  }
+}
+
+.btn-gradient-pink {
+  background: linear-gradient(135deg, #ca487e, #da3a54);
+  color: #fff;
+}
+
+.btn-grad-habladores {
+  background: linear-gradient(135deg, #f5f44c, #fa89c7);
+  color: #000;
+}
+
+.btn-grad-emojis {
+  background: linear-gradient(135deg, #4fda68, #7cff9d);
+  color: #000;
+}
+
+.btn-grad-seseros {
+  background: linear-gradient(135deg, #6900ba, #fa89c7);
+  color: #fff;
+}
+
+.btn-grad-multimedia {
+  background: linear-gradient(135deg, #ff7eb3, #ff758c);
+  color: #fff;
+}
+
+.btn-grad-hora {
+  background: linear-gradient(135deg, #6900ba, #fa89c7);
+  color: #fff;
+}
+
+.btn-grad-noche {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: #fff;
+}
+.btn-return {
+  background: linear-gradient(135deg, #6900ba, #fa89c7);
+  color: #fff;
+}
+/* =========================
+   BOTONES RESUMEN FINAL
+========================= */
+
+#wrappedSlide .slide-controls button {
+  padding: 8px 14px !important; /* menos altura */
+  font-size: 0.85rem !important; /* texto más pequeño */
+  border-radius: 8px !important; /* más compacto */
+  color: #000000 !important; /* texto blanco */
+  min-height: 36px !important; /* altura mínima elegante */
+}
+
+/* Botón grande (Compartir / Ver la app) */
+#wrappedSlide .slide-controls .btn-lg {
+  padding: 10px 16px !important;
+  font-size: 0.9rem !important;
+  min-height: 40px !important;
+  color: #fff !important;
+}
+/* Botón oscuro exclusivo del slide de introducción */
+.intro-next-btn {
+  background: linear-gradient(135deg, #fffafa, #ffffff);
+  color: #000000 !important; /* ← TEXTO BLANCO */
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.intro-next-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.15);
+}
+
+.slide-extra {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  opacity: 0.85;
+  text-align: center;
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.35;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   MODO COMPACTO PARA MÓVILES (pantallas < 480px)
+   Reduce títulos, podios, botones, márgenes y gráficos
+   ============================================================ */
+@media (max-width: 480px) {
+
+  /* Safe area para notch */
+  body {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* Títulos principales */
+  .section-title {
+    font-size: 1.35rem;
+    margin-top: 48px;
+    margin-bottom: 18px;
+  }
+
+  /* Subtítulos / descripciones */
+  .section-desc {
+    font-size: 0.85rem;
+    max-width: 320px;
+    margin-bottom: 18px;
+  }
+
+  /* Botones generales */
+  .btn,
+  button {
+    padding: 6px 12px !important;
+    font-size: 0.8rem !important;
+    border-radius: 8px !important;
+  }
+
+  /* Botones grandes */
+  .btn-lg {
+    padding: 8px 14px !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* Podio TOP 3 */
+  .top3-container {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .podium-card {
+    width: 80px;
+    padding: 10px;
+  }
+
+  .podium-first { height: 130px; }
+  .podium-second { height: 110px; }
+  .podium-third { height: 100px; }
+
+  .podium-card .pos {
+    font-size: 1.1rem;
+  }
+
+  .podium-card .value {
+    font-size: 0.9rem;
+  }
+
+  .podium-card .unit {
+    font-size: 0.75rem;
+  }
+
+  /* Corrige texto que se salía del podio */
+  .podium-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  /* Gráficos */
+  .chart-scroll canvas {
+    height: 220px !important;
+  }
+
+  /* Home grid */
+  #homeGrid {
+    padding-top: 10px;
+  }
+
+  #mainTitle {
+    margin-top: 12px;
+  }
+
+  .home-btn-circle {
+    width: 75px;
+    height: 75px;
+    font-size: 24px;
+  }
+
+  .home-btn-label {
+    font-size: 0.75rem;
+  }
+
+  /* Wrapped slides */
+  .wrapped-slide .slide-title {
+    font-size: 1.2rem;
+  }
+
+  .wrapped-slide .slide-value {
+    font-size: 2.2rem;
+  }
+
+  .slide-extra {
+    font-size: 0.8rem;
+    max-width: 90%;
+  }
+
+  /* Wrapped prompt */
+  .wrapped-title {
+    font-size: 1.3rem;
+  }
+
+  .wrapped-sub {
+    font-size: 0.85rem;
+  }
+
+  .wrapped-select-container button {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+
+  /* Wrapped card */
+  .wrapped-card {
+    padding: 14px;
+  }
+
+  .wrapped-card .name {
+    font-size: 1.3rem;
+  }
+
+  .wrapped-card .subtitle {
+    font-size: 0.85rem;
+  }
+
+  .wrapped-stat {
+    min-width: 110px;
+    padding: 10px;
+  }
+
+  .wrapped-stat .value {
+    font-size: 1rem;
+  }
+
+  .wrapped-stat .label {
+    font-size: 0.75rem;
+  }
+
+  /* Final summary */
+  #finalSummaryGrid {
+    gap: 10px;
+  }
+
+  .final-card {
+    padding: 10px;
+  }
+
+  .final-card .value {
+    font-size: 1.1rem;
+  }
+}
+
+/* ============================
+   MODO CAPTURA (solo para exportar)
+============================ */
+.capture-mode {
+  position: relative;
+  padding: 20px 10px !important;
+  background: #121212 !important;
+}
+
+/* Ocultar botones de volver/compartir */
+.capture-mode .btn,
+.capture-mode button {
+  display: none !important;
+}
+
+/* Evitar transparencias */
+.capture-mode .podium-card,
+.capture-mode .wrapped-card,
+.capture-mode .final-card,
+.capture-mode canvas {
+  background: rgba(255,255,255,0.08) !important;
+}
+
+/* Reducir márgenes para que no quede espacio arriba */
+.capture-mode .section-title {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Evitar solapamiento: forzar separación */
+.capture-mode .top3-container {
+  margin-bottom: 20px !important;
+}
+
+/* Ajustar gráficos */
+.capture-mode .chart-scroll canvas {
+  height: 240px !important;
+}
